@@ -10,17 +10,17 @@ ros: ROS 1 (written for Melodic; built on Noetic)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/gen_field.py, docker/run_py_headless.py, docker/compare.py
 base_image: osrf/ros:noetic-desktop-full
-gpu_required: no
+gpu_required: "no"
 data: synthetic (Kentland and Gazebo datasets on Google Drive return 404)
 demo: synthetic 112-plot wheat field in the Kentland 28x4 grid -> segment.py (K-means) -> voting_scheme -> voting.py -> fill_clusters (Xvfb) -> cluster_height_estimate; compares per-plot heights and voted plot geometry with GT
 run_command: docker build --progress=plain -t osrr/hsd1121__pointcloudprocessing:demo . && docker run --rm --cpus=3 --name osrr_pcp osrr/hsd1121__pointcloudprocessing:demo
 result: partial
-result_detail: synthetic 112-plot field (2.2x1.0 m plots): 101/112 K-means clusters cover a single plot, voted orientation off by 0.2 deg and size 2.20x1.04 m (GT 2.20x1.00), 112/112 heights, RMSE 3.4 cm (paper 6.1 cm on real data), RESULT: PASS; with 2.8 m-long plots K-means straddles plots (15/112 single), the vote is off by 89 deg and RMSE is 24.4 cm (FAIL); real datasets 404, so the paper's number was not checked
+result_detail: "synthetic 112-plot field (2.2x1.0 m plots): 101/112 K-means clusters cover a single plot, voted orientation off by 0.2 deg and size 2.20x1.04 m (GT 2.20x1.00), 112/112 heights, RMSE 3.4 cm (paper 6.1 cm on real data), RESULT: PASS; with 2.8 m-long plots K-means straddles plots (15/112 single), the vote is off by 89 deg and RMSE is 24.4 cm (FAIL); real datasets 404, so the paper's number was not checked"
 fixes: pip upgraded to 23.3.2 so the open3d/sklearn wheels resolve (open3d 0.13, sklearn 0.24.2 for KMeans n_jobs); --ignore-installed PyYAML; PCL visualization/registration/segmentation and VTK libs appended via CMAKE_CXX_STANDARD_LIBRARIES (Noetic pcl_ros no longer exports them); hardcoded /home/user01 and /home/naik paths created and symlinked in the container; open3d Visualizer stubbed for segment.py; fill_clusters run under xvfb-run and killed after it writes its CSV
 image_size: 6.44 GB
 build_minutes: 4
 work_minutes: 20
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
