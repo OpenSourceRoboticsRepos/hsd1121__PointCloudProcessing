@@ -106,7 +106,8 @@ The +3.4 cm bias is expected from a maximum-distance estimator. It takes the max
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2020/repos/hsd1121__PointCloudProcessing
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/hsd1121__PointCloudProcessing.git
+cd hsd1121__PointCloudProcessing
 docker build --progress=plain -t osrr/hsd1121__pointcloudprocessing:demo .
 docker run --rm --cpus=3 --name osrr_pcp osrr/hsd1121__pointcloudprocessing:demo
 # sensitivity: elongated plots break the K-means step
